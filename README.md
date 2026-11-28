@@ -1,21 +1,70 @@
-# Veya
+# JavaScript Frameworks Course Assignment - Online Shop
 
-Veya is a responsive online shop built for the Noroff JavaScript Frameworks course assignment. This repository is named `FED2-JSF-CA`.
+Veya is a responsive online shop built for the Noroff JavaScript Frameworks Course Assignment. It uses the **Noroff Online Shop API** to display products and includes a shopping cart, simulated checkout and a contact form with local validation.
 
-[Open Veya on Netlify](https://hallsi90-fed2-jsf-ca-veya-online-shop.netlify.app/)
+![Veya online shop](./docs/images/products-preview.png)
+
+## Live site
+
+[Veya online shop](https://hallsi90-fed2-jsf-ca-veya-online-shop.netlify.app/)
+
+## Repository
+
+[GitHub Repository](https://github.com/hallsi90/FED2-JSF-CA)
+
+## Planning
+
+[Kanban board](https://github.com/users/hallsi90/projects/10)
+
+---
+
+## Description
+
+This project was built for the Noroff JavaScript Frameworks Course Assignment. The goal was to build a fully functional, responsive online shop using React or Next.js with TypeScript, demonstrating the ability to integrate APIs, manage state, apply software architecture principles, and justify framework choices in a real-world digital solution.
+
+---
+
+## Built with
+
+- **React and TypeScript** for reusable UI components and explicit types for products, component props and cart state.
+- **Vite and Tailwind CSS** for the development server, production build and responsive styling.
+- **React Router** for catalogue, product, cart, checkout and contact routes.
+- **Zustand** for shared cart state and browser storage.
+- **React Hook Form and Zod** for contact form state and validation.
+- **Vitest and React Testing Library** for automated checks and **ESLint** for linting.
+
+---
 
 ## Features
 
 - Browse products, search by title and sort by selling price.
-- Open product details to see images, ratings, tags and customer reviews where available.
-- Add and remove items, edit quantities and see the updated total and cart count. The cart is saved in the current browser.
-- Complete checkout to see a confirmation and clear the cart.
+- View product images, ratings, tags and customer reviews where available.
+- Add or remove products, edit quantities and see the updated cart count and total price. The cart is saved in the current browser.
+- Complete a simulated checkout to see a confirmation and clear the cart. If saving the empty cart fails, the app keeps the items and shows a retry message.
 - Validate the contact form and see feedback for each invalid field.
-- See feedback for pending requests, API errors, unavailable products and searches without matches.
+- See feedback for loading, unavailable products, searches without matches and failed catalogue requests. The catalogue offers a retry when a request fails.
+
+---
+
+## Screenshots
+
+### Single product page
+
+![Single product page](./docs/images/product-preview.png)
+
+### Shopping cart
+
+![Shopping cart](./docs/images/cart-preview.png)
+
+### Contact form
+
+![Contact form](./docs/images/contact-preview.png)
+
+---
 
 ## Getting started
 
-Use Node.js 22.19.0 and npm. Run these commands in your terminal.
+Use Node.js 22.19.0 and npm.
 
 ```bash
 git clone https://github.com/hallsi90/FED2-JSF-CA.git
@@ -34,32 +83,64 @@ Open the local URL printed by Vite.
 | `npm run build`   | Run the TypeScript checks and build the site into `dist/`.        |
 | `npm run preview` | Serve the production build locally after running `npm run build`. |
 
-The automated tests cover product image alternative text, contact validation rules, cart quantities and totals, and the shopping flow from search to checkout.
+---
 
-## Technology choices
+## Project structure
 
-- **React and TypeScript** for reusable UI components and explicit types for products, component props and cart state.
-- **Vite and Tailwind CSS** for the development server, production build and responsive styling.
-- **React Router** for the catalogue, product details, cart, checkout confirmation and contact routes.
-- **Zustand** for shared cart state and browser storage.
-- **React Hook Form and Zod** for contact form state and validation.
-- **Vitest and React Testing Library** for automated checks and **ESLint** for linting.
+| Path                             | Responsibility                                                     |
+| -------------------------------- | ------------------------------------------------------------------ |
+| `src/pages/`                     | Route-level views, including the catalogue, cart and contact page. |
+| `src/components/`                | Shared layout, product, cart and feedback components.              |
+| `src/services/` and `src/hooks/` | Product requests and their loading and error states.               |
+| `src/stores/` and `src/schemas/` | Cart and notification state, plus validation schemas.              |
+| `src/types/` and `src/utils/`    | Shared TypeScript types, price formatting and cart calculations.   |
+| `public/`                        | Favicon and Netlify routing configuration.                         |
+| `docs/images/`                   | Screenshots used in this README.                                   |
+
+---
 
 ## Product data
 
-The catalogue uses `GET /online-shop` with pagination, and each detail page uses `GET /online-shop/<id>`. Product data and image URLs come from the [Noroff v2 Online Shop API](https://docs.noroff.dev/docs/v2/basic/online-shop).
+The catalogue uses `GET /online-shop` with pagination. Each product detail page uses `GET /online-shop/<id>`. Product data and image URLs come from the [Noroff v2 Online Shop API](https://docs.noroff.dev/docs/v2/basic/online-shop).
+
+---
 
 ## Deployment
 
-Netlify serves the Vite build from `dist/`. The configuration in `public/_redirects` lets the browser open or refresh a direct app route, such as a product page.
+Netlify serves the Vite build from `dist/`. The fallback in `public/_redirects` lets visitors open or refresh a direct route, such as a product page.
+
+---
+
+## Accessibility and testing
+
+- The interface uses labelled fields and controls, visible keyboard focus, product image alternatives, and status or alert messages for dynamic feedback.
+- Automated checks cover product image alternative text, contact validation, cart quantities and totals, checkout recovery after a storage error, and product pagination. An integration test follows the shopping flow from search to checkout.
+- Manual checks included responsive layouts, keyboard navigation, direct product links, and recovery from simulated storage and API failures.
+
+---
 
 ## Limitations
 
-- Checkout is simulated. It clears the local cart and shows a confirmation. It does not process payments or create orders.
-- The contact form validates input in the browser. Its submission is simulated and no message is sent.
+- Checkout simulates an order confirmation and clears the browser's cart. Payments and order processing are outside the scope of the project.
+- The contact form validates input in the browser and simulates submission. The form displays feedback locally and sends no messages.
 - Prices are displayed in NOK as a project convention. The API does not provide a currency field.
-- The dependency audit on 24 November 2026 flagged a moderate advisory for `minimatch` through the development dependency `typescript-eslint`.
 
-## AI usage
+---
 
-See [AI_LOG.md](./AI_LOG.md) for the project's AI usage record.
+## Credits
+
+Developed by Ingelinn Hallseth as part of JavaScript Frameworks Course Assignment.
+
+---
+
+## Contact
+
+**Ingelinn Hallseth:**
+ingelinn@hotmail.com
+
+---
+
+## Acknowledgements
+
+- Noroff for the course material, assignment brief and Online Shop API.
+- The project’s [AI usage log](./AI_LOG.md) records the AI assistance used during development.
