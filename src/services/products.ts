@@ -21,9 +21,15 @@ export async function fetchProductsPage(
 
 export async function fetchProducts(): Promise<Product[]> {
   const products: Product[] = [];
+  const visitedPages = new Set<number>();
   let page: number | null = 1;
 
   while (page !== null) {
+    if (visitedPages.has(page)) {
+      throw new Error("The product API returned a repeated page number.");
+    }
+
+    visitedPages.add(page);
     const result = await fetchProductsPage(page);
 
     products.push(...result.data);
