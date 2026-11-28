@@ -72,7 +72,23 @@ export const useCartStore = create<CartStore>()(
         }));
       },
 
-      clearCart: () => set({ items: [] }),
+      clearCart: () => {
+        const { items } = get();
+
+        try {
+          set({ items: [] });
+          return true;
+        } catch {
+          // Persist updates memory before writing to storage.
+          try {
+            set({ items });
+          } catch {
+            // The items are restored in memory even if storage still fails.
+          }
+
+          return false;
+        }
+      },
     }),
     {
       name: CART_STORAGE_KEY,

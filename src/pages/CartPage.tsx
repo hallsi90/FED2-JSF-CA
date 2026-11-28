@@ -1,4 +1,4 @@
-import { useRef, type SubmitEvent } from "react";
+import { useRef, useState, type SubmitEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import CartQuantity from "../components/cart/CartQuantity";
 import Toast from "../components/feedback/Toast";
@@ -16,6 +16,7 @@ function CartPage() {
   const showToast = useToastStore((state) => state.showToast);
   const clearToast = useToastStore((state) => state.clearToast);
 
+  const [checkoutFailed, setCheckoutFailed] = useState(false);
   const navigate = useNavigate();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const total = calculateCartTotal(items);
@@ -33,8 +34,12 @@ function CartPage() {
       return;
     }
 
+    if (!clearCart()) {
+      setCheckoutFailed(true);
+      return;
+    }
+
     clearToast();
-    clearCart();
 
     navigate("/checkout/success", {
       state: { checkoutComplete: true },
@@ -155,6 +160,13 @@ function CartPage() {
             >
               Checkout
             </button>
+
+            {checkoutFailed && (
+              <p role="alert" className="mt-3 text-sm text-red-700">
+                Checkout could not be completed. Your items are still in the
+                cart. Please try again.
+              </p>
+            )}
           </div>
 
           <Link

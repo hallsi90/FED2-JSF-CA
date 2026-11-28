@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
-import { beforeEach, expect, test } from "vitest";
+import { beforeEach, expect, test, vi } from "vitest";
 import Header from "../components/layout/Header";
 import { useCartStore } from "../stores/useCartStore";
 import { useToastStore } from "../stores/useToastStore";
@@ -121,4 +121,35 @@ test("keeps the customer in the cart when checkout is clicked with an invalid qu
     "Enter a whole number of at least 1.",
   );
   expect(screen.getByRole("link", { name: "View cart, 1 item" })).toBeTruthy();
+});
+
+test("preserves the cart when saving checkout fails and lets the customer retry", () => {
+  useCartStore.getState().addItem(toyCar);
+  renderCart();
+
+  const savedCart = localStorage.getItem("veya-cart");
+  const checkout = screen.getByRole("button", { name: "Checkout" });
+  const save = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+    throw new DOMException("Storage quota exceeded", "QuotaExceededError");
+  });
+
+  try {
+    fireEvent.click(checkout);
+
+    expect(screen.getByRole("alert").textContent).toContain(
+      "Checkout could not be completed.",
+    );
+    expect(
+      screen.getByRole("link", { name: "View cart, 1 item" }),
+    ).toBeTruthy();
+    expect(localStorage.getItem("veya-cart")).toBe(savedCart);
+  } finally {
+    save.mockRestore();
+  }
+
+  fireEvent.click(checkout);
+  expect(
+    screen.getByRole("heading", { name: "Checkout complete" }),
+  ).toBeTruthy();
+  expect(screen.getByRole("link", { name: "View cart, 0 items" })).toBeTruthy();
 });

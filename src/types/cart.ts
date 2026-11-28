@@ -18,7 +18,7 @@ export interface CartActions {
   addItem: (product: CartProduct) => boolean;
   removeItem: (productId: CartProduct["id"]) => void;
   setQuantity: (productId: CartProduct["id"], quantity: number) => void;
-  clearCart: () => void;
+  clearCart: () => boolean;
 }
 
 export type CartStore = CartState & CartActions;
