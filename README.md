@@ -113,9 +113,14 @@ Netlify serves the Vite build from `dist/`. The fallback in `public/_redirects` 
 
 ## Accessibility and testing
 
-- The interface uses labelled fields and controls, visible keyboard focus, product image alternatives, and status or alert messages for dynamic feedback.
-- Automated checks cover product image alternative text, contact validation, cart quantities and totals, checkout recovery after a storage error, and product pagination. An integration test follows the shopping flow from search to checkout.
-- Manual checks included responsive layouts, keyboard navigation, direct product links, and recovery from simulated storage and API failures.
+The interface uses labelled fields and controls, visible keyboard focus, alternative text for product images, and status and alert messages for dynamic feedback.
+
+- **Automated testing.** Tests cover product image alternative text, contact form validation, cart quantities and totals, checkout recovery after a storage error, and product pagination. An integration test follows the shopping flow from search to checkout.
+- **Manual testing.** I checked responsive layouts, keyboard navigation, direct links to product pages, and recovery from simulated storage and API failures. I used VoiceOver to verify that the add-to-cart notification and cart count were announced.
+- **WAVE.** I checked the deployed catalogue, product detail, cart, checkout confirmation and contact pages. WAVE reported no errors or contrast errors and flagged repeated alternative text and possible headings for review.
+- **HTML validation.** I checked `index.html` with the Nu HTML Checker. After I added a fallback page title, the checker reported no errors or warnings.
+- **CSS validation.** The W3C CSS Validator reported no errors in the uploaded `src/index.css` file. The check skipped imported stylesheets, including Tailwind CSS.
+- **Lighthouse.** I ran mobile and desktop checks on the deployed catalogue, product detail, cart, checkout and contact routes using PageSpeed Insights. All runs scored 100 for Accessibility and Best Practices.
 
 ---
 
